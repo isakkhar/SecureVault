@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SecureVault — Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="setup.css">
+</head>
+<body>
+  <div class="setup-container">
+    <!-- Step 1: Welcome -->
+    <div id="step-1" class="step active">
+      <div class="step-content">
+        <div class="hero-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <rect x="10" y="26" width="44" height="32" rx="6" stroke="url(#sg1)" stroke-width="2.5"/>
+            <path d="M20 26V18C20 11.37 25.37 6 32 6C38.63 6 44 11.37 44 18V26" stroke="url(#sg1)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="32" cy="42" r="4" fill="url(#sg1)"/>
+            <line x1="32" y1="46" x2="32" y2="52" stroke="url(#sg1)" stroke-width="2.5" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="sg1" x1="10" y1="6" x2="54" y2="58"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#06b6d4"/></linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="setup-title">Welcome to <span class="gradient-text">SecureVault</span></h1>
+        <p class="setup-desc">Your passwords, encrypted and secure. Set up your master password to get started.</p>
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">🔐</div>
+            <h3>AES-256 Encryption</h3>
+            <p>Military-grade encryption keeps your data safe</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Auto-Fill</h3>
+            <p>One-click login on any website</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🛡️</div>
+            <h3>Zero Knowledge</h3>
+            <p>Your master password never leaves your device</p>
+          </div>
+          <div class="feature-card">
+            <div class="feature-icon">🎲</div>
+            <h3>Password Generator</h3>
+            <p>Generate strong, unique passwords instantly</p>
+          </div>
+        </div>
+        <button id="start-btn" class="btn-hero">Get Started</button>
+      </div>
+    </div>
+
+    <!-- Step 2: Create Master Password -->
+    <div id="step-2" class="step">
+      <div class="step-content narrow">
+        <div class="step-badge">Step 1 of 2</div>
+        <h2>Create Your Master Password</h2>
+        <p class="setup-desc">This is the only password you'll ever need to remember. Make it strong and unique.</p>
+
+        <div class="form-group">
+          <label for="master-pwd">Master Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="master-pwd" placeholder="Enter your master password" autocomplete="off">
+            <button type="button" id="toggle-pwd-1" class="toggle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div id="strength-indicator" class="strength-indicator">
+            <div class="strength-track"><div id="strength-bar" class="strength-bar-fill"></div></div>
+            <span id="strength-text" class="strength-text"></span>
+          </div>
+          <ul class="password-rules" id="password-rules">
+            <li id="rule-length" class="rule">At least 8 characters</li>
+            <li id="rule-upper" class="rule">One uppercase letter</li>
+            <li id="rule-lower" class="rule">One lowercase letter</li>
+            <li id="rule-number" class="rule">One number</li>
+            <li id="rule-special" class="rule">One special character</li>
+          </ul>
+        </div>
+
+        <div class="form-group">
+          <label for="confirm-pwd">Confirm Master Password</label>
+          <div class="input-wrapper">
+            <input type="password" id="confirm-pwd" placeholder="Confirm your master password" autocomplete="off">
+            <button type="button" id="toggle-pwd-2" class="toggle-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+          <div id="match-error" class="match-msg hidden">Passwords don't match</div>
+        </div>
+
+        <div id="setup-error" class="error-banner hidden"></div>
+
+        <div class="step-actions">
+          <button id="back-to-1" class="btn-ghost">Back</button>
+          <button id="create-vault-btn" class="btn-hero" disabled>Create Vault</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 3: Done -->
+    <div id="step-3" class="step">
+      <div class="step-content narrow center">
+        <div class="success-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="28" stroke="url(#sg2)" stroke-width="2.5"/>
+            <path d="M20 32L28 40L44 24" stroke="url(#sg2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs><linearGradient id="sg2" x1="4" y1="4" x2="60" y2="60"><stop stop-color="#22c55e"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+          </svg>
+        </div>
+        <h2>Your Vault is Ready! 🎉</h2>
+        <p class="setup-desc">Your encrypted vault has been created. Click the SecureVault icon in your browser toolbar to start saving passwords.</p>
+        <div class="tips-box">
+          <h4>Quick Tips</h4>
+          <ul>
+            <li>Click the 🔒 icon on any login page to auto-fill</li>
+            <li>Use the password generator for strong passwords</li>
+            <li>Your vault auto-locks after 5 minutes of inactivity</li>
+            <li>Never share your master password with anyone</li>
+          </ul>
+        </div>
+        <button id="close-setup-btn" class="btn-hero">Start Using SecureVault</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="setup.js" type="module"></script>
+</body>
+</html>
